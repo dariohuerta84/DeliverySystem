@@ -1,0 +1,72 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    var stats = (DashboardStats)ViewBag.Stats;
+    var pedidos = (List<Pedido>)ViewBag.UltimosPedidos;
+}
+
+<h4 class="fw-bold mb-4"><i class="bi bi-grid me-2"></i>Dashboard</h4>
+
+<!-- Stats -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card p-3" style="border-left-color:#0d6efd">
+            <div class="text-muted small">Clientes</div>
+            <div class="fs-2 fw-bold text-primary">@stats.TotalClientes</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card p-3" style="border-left-color:#ffc107">
+            <div class="text-muted small">Pedidos Pendientes</div>
+            <div class="fs-2 fw-bold text-warning">@stats.PedidosPendientes</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card p-3" style="border-left-color:#fd7e14">
+            <div class="text-muted small">En Camino</div>
+            <div class="fs-2 fw-bold" style="color:#fd7e14">@stats.PedidosEnCamino</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card p-3" style="border-left-color:#198754">
+            <div class="text-muted small">Entregados</div>
+            <div class="fs-2 fw-bold text-success">@stats.PedidosEntregados</div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row g-3 mb-4">
+    <div class="col">
+        <a href="/Clientes/Create" class="btn btn-outline-primary"><i class="bi bi-person-plus me-1"></i>Nuevo Cliente</a>
+        <a href="/Pedidos/Create" class="btn btn-primary ms-2"><i class="bi bi-plus-circle me-1"></i>Nuevo Pedido</a>
+        <a href="/Repartidores/Create" class="btn btn-outline-secondary ms-2"><i class="bi bi-bicycle me-1"></i>Nuevo Repartidor</a>
+    </div>
+</div>
+
+<!-- Últimos pedidos -->
+<div class="card">
+    <div class="card-body">
+        <h6 class="fw-bold mb-3">Últimos Pedidos</h6>
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th><th>Cliente</th><th>Descripción</th><th>Total</th><th>Estado</th><th>Fecha</th><th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in pedidos)
+                {
+                    <tr>
+                        <td>@p.Id</td>
+                        <td>@p.Cliente?.Nombre</td>
+                        <td>@p.Descripcion</td>
+                        <td>S/ @p.Total.ToString("0.00")</td>
+                        <td><span class="badge badge-@p.Estado.ToString()">@p.Estado</span></td>
+                        <td class="text-muted small">@p.FechaCreacion.ToString("dd/MM HH:mm")</td>
+                        <td><a href="/Pedidos/Detalle/@p.Id" class="btn btn-sm btn-outline-secondary">Ver</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

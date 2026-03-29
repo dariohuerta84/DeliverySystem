@@ -1,0 +1,41 @@
+@model Pedido
+@{ ViewData["Title"] = "Nuevo Pedido"; }
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4"><i class="bi bi-bag-plus me-2"></i>Registrar Pedido</h5>
+                <form asp-action="Create" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Cliente *</label>
+                        <select asp-for="ClienteId" class="form-select">
+                            <option value="">-- Seleccionar cliente --</option>
+                            @foreach (var c in (List<Cliente>)ViewBag.Clientes)
+                            {
+                                <option value="@c.Id">@c.Nombre - @c.Direccion</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Descripción del pedido *</label>
+                        <textarea asp-for="Descripcion" class="form-control" rows="3"
+                            placeholder="Ej: 2x Hamburguesa clásica + 1x Gaseosa grande"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Total (S/)</label>
+                        <input asp-for="Total" type="number" step="0.50" min="0" class="form-control" placeholder="0.00" />
+                    </div>
+                    @if (ViewData.ModelState.ErrorCount > 0)
+                    {
+                        <div class="alert alert-danger">Complete todos los campos requeridos.</div>
+                    }
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-check me-1"></i>Crear Pedido</button>
+                        <a href="/Pedidos" class="btn btn-outline-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

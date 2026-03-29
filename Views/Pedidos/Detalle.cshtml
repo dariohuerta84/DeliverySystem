@@ -1,0 +1,78 @@
+@model Pedido
+@{ ViewData["Title"] = "Detalle del Pedido"; }
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-receipt me-2"></i>Pedido #@Model.Id</h5>
+                    <span class="badge badge-@Model.Estado.ToString() fs-6">@Model.Estado</span>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="text-muted small">Cliente</div>
+                        <div class="fw-semibold">@Model.Cliente?.Nombre</div>
+                        <div class="text-muted small">@Model.Cliente?.Telefono</div>
+                        <div class="text-muted small">@Model.Cliente?.Direccion</div>
+                    </div>
+                    <div class="col-6">
+                        <div class="text-muted small">Repartidor</div>
+                        @if (Model.Repartidor != null)
+                        {
+                            <div class="fw-semibold">@Model.Repartidor.Nombre</div>
+                            <div class="text-muted small">@Model.Repartidor.Telefono</div>
+                        }
+                        else
+                        {
+                            <div class="text-muted">Sin asignar</div>
+                        }
+                    </div>
+                    <div class="col-12">
+                        <div class="text-muted small">Descripción</div>
+                        <div>@Model.Descripcion</div>
+                    </div>
+                    <div class="col-6">
+                        <div class="text-muted small">Total</div>
+                        <div class="fw-bold fs-5">S/ @Model.Total.ToString("0.00")</div>
+                    </div>
+                    <div class="col-6">
+                        <div class="text-muted small">Fecha creación</div>
+                        <div>@Model.FechaCreacion.ToString("dd/MM/yyyy HH:mm")</div>
+                    </div>
+                    @if (Model.FechaEntrega.HasValue)
+                    {
+                        <div class="col-6">
+                            <div class="text-muted small">Fecha entrega</div>
+                            <div class="text-success">@Model.FechaEntrega.Value.ToString("dd/MM/yyyy HH:mm")</div>
+                        </div>
+                    }
+                </div>
+
+                <!-- Timeline de estado -->
+                <div class="mt-4">
+                    <div class="text-muted small fw-semibold mb-2">SEGUIMIENTO</div>
+                    <div class="d-flex gap-2 flex-wrap">
+                        @foreach (EstadoPedido estado in Enum.GetValues(typeof(EstadoPedido)))
+                        {
+                            if (estado == EstadoPedido.Cancelado) continue;
+                            var activo = (int)Model.Estado >= (int)estado;
+                            <div class="badge @(activo ? "badge-" + estado.ToString() : "bg-light text-muted") px-3 py-2">
+                                @estado
+                            </div>
+                            if (estado != EstadoPedido.Entregado)
+                            {
+                                <div class="align-self-center text-muted">→</div>
+                            }
+                        }
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <a href="/Pedidos" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Volver</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
